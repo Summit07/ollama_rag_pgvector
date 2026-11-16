@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 class OllamaService:
     """
     Client for interacting with local Ollama API.
-    Handles embedding generation (nomic-embed-text) and chat completions (qwen3.5:9b).
+    Handles embedding generation (embeddinggemma-2:270m) and chat completions (qwen3.5:4b).
     """
 
     def __init__(
@@ -60,7 +60,7 @@ class OllamaService:
 
     async def generate_embeddings(self, texts: List[str]) -> List[List[float]]:
         """
-        Generate embeddings for a list of texts using the nomic-embed-text model.
+        Generate embeddings for a list of texts using the embeddinggemma-2:270m model.
         Uses /api/embed (batch) with fallback to /api/embeddings.
         """
         if not texts:
@@ -134,7 +134,7 @@ class OllamaService:
         user_prompt: str,
     ) -> str:
         """
-        Generate answer from LLM (qwen3.5:9b) given system instructions and context prompt.
+        Generate answer from LLM (qwen3.5:4b) given system instructions and context prompt.
         """
         url = f"{self.base_url}/api/chat"
         payload = {
@@ -158,7 +158,10 @@ class OllamaService:
 
                 response.raise_for_status()
                 data = response.json()
-                content = data.get("message", {}).get("content", "")
+                msg = data.get("message", {})
+                content = msg.get("content", "")
+                if not content and "thinking" in msg:
+                    content = msg.get("thinking", "")
                 return content.strip()
 
         except httpx.ConnectError as e:
@@ -167,8 +170,9 @@ class OllamaService:
                 f"Cannot connect to Ollama at {self.base_url}. Please ensure Ollama is running."
             )
         except (httpx.TimeoutException, httpx.RequestError) as e:
-            logger.error(f"Ollama chat request failed: {e}")
-            raise OllamaConnectionError(f"Ollama chat generation failed: {e}")
+            err_msg = str(e) or f"{type(e).__name__} (generation exceeded timeout of {self.timeout}s)"
+            logger.error(f"Ollama chat request failed: {err_msg}")
+            raise OllamaConnectionError(f"Ollama chat generation failed: {err_msg}")
 
 
 ollama_service = OllamaService()

@@ -18,7 +18,7 @@ router = APIRouter()
     description=(
         "Submit a question about indexed documents via query parameter. "
         "Performs semantic similarity search with pgvector and generates "
-        "an answer using Ollama's qwen3.5:9b model."
+        "an answer using Ollama's qwen3.5:4b model."
     ),
     responses={
         200: {

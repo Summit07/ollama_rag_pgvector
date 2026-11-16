@@ -69,11 +69,11 @@ export default function Home() {
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
             Upload your PDF documents, generate vector embeddings with{" "}
             <code className="text-xs px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-purple-600 dark:text-purple-400">
-              nomic-embed-text
+              embeddinggemma-2:270m
             </code>
             , and query with{" "}
             <code className="text-xs px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-purple-600 dark:text-purple-400">
-              qwen3.5:9b
+              qwen3.5:4b
             </code>{" "}
             all running locally.
           </p>

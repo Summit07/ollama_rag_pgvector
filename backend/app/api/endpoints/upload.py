@@ -23,7 +23,7 @@ router = APIRouter()
     description=(
         "Upload a PDF file (up to 10MB). The document text is extracted, "
         "split into overlapping chunks (1000 chars, 200 overlap), embedded via "
-        "Ollama's nomic-embed-text model, and stored into PostgreSQL with pgvector."
+        "Ollama's embeddinggemma-2:270m model, and stored into PostgreSQL with pgvector."
     ),
     responses={
         200: {
@@ -95,7 +95,7 @@ async def upload_document(
             content={"message": "No extractable text found!"},
         )
 
-    # Step 3: Generate embeddings via Ollama nomic-embed-text
+    # Step 3: Generate embeddings via Ollama embeddinggemma-2:270m
     embeddings = await ollama_service.generate_embeddings(chunks)
 
     # Step 4: Persist chunks and vectors to PostgreSQL

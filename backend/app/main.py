@@ -36,10 +36,10 @@ This is the Python **FastAPI** backend for the RAG application.
 ### Key Capabilities:
 - **PDF Upload & Text Extraction:** Extracts text from uploaded PDF documents.
 - **Text Chunking:** Splits document text into overlapping chunks (1000 chars, 200 overlap).
-- **Vector Embeddings:** Uses Ollama's `nomic-embed-text` model (768 dimensions).
+- **Vector Embeddings:** Uses Ollama's `embeddinggemma-2:270m` model (768 dimensions).
 - **Vector Storage:** Stores chunk vectors directly in PostgreSQL using `pgvector`.
 - **Semantic Vector Search:** Retrieves the most relevant passages based on cosine similarity threshold (0.4).
-- **AI Agent Answering:** Uses Ollama's `qwen3.5:9b` model with system instructions to answer questions strictly from retrieved context.
+- **AI Agent Answering:** Uses Ollama's `qwen3.5:4b` model with system instructions to answer questions strictly from retrieved context.
 
 ### Interactive Swagger UI:
 - Use the **Try it out** button on any endpoint below to test uploads or questions directly!

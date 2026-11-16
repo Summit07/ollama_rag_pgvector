@@ -13,8 +13,9 @@ except ImportError:
 logger = logging.getLogger(__name__)
 
 AGENT_INSTRUCTIONS = (
-    "Answer questions using only information found via the document search tool. "
-    "If the search doesn't return anything relevant, say you don't know."
+    "Answer the user's question directly and concisely using only the provided context passages. "
+    "Do not include any internal monologue, thinking process, or reflection. "
+    "If the context does not contain the answer, say you don't know."
 )
 
 

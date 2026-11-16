@@ -10,7 +10,7 @@ An attractive, modern **Next.js 16** frontend interface built with **Tailwind CS
 - **🎨 Tailwind CSS & Vibrant Gradients:** Polished UI with glassmorphic cards, gradient accents, glowing borders, and responsive layouts.
 - **🌓 Dark & Light Mode (`next-themes`):** Smooth, persistent theme switching between dark, light, and system preferences.
 - **📄 PDF Document Upload:** Drag-and-drop or file picker with 10MB validation, instant feedback, and indexed chunk count display.
-- **💬 Semantic Q&A Chat:** Ask questions in natural language and receive answers from Ollama (`qwen3.5:9b`).
+- **💬 Semantic Q&A Chat:** Ask questions in natural language and receive answers from Ollama (`qwen3.5:4b`).
 - **🔍 Context Citations & Similarity Scores:** Expandable retrieved passages showing pgvector cosine similarity percentages (e.g. `92.4% match`).
 - **📚 Document Management:** View all indexed documents, total chunk counts, and delete documents with one click.
 - **🩺 Live System Health:** Real-time connectivity monitor for PostgreSQL, pgvector extension, and Ollama models.
@@ -59,7 +59,7 @@ frontend/
 Make sure the FastAPI backend and its dependencies are running:
 - **FastAPI Backend:** `http://localhost:8000` (from `backend/` folder)
 - **PostgreSQL (pgvector):** Port `5433` (via Docker Compose)
-- **Ollama:** `http://localhost:11434` with `nomic-embed-text` and `qwen3.5:9b`
+- **Ollama:** `http://localhost:11434` with `embeddinggemma-2:270m` and `qwen3.5:4b`
 
 ### 2. Install Dependencies
 
@@ -94,12 +94,12 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 ### 1. Uploading Documents
 1. Drag and drop any PDF file (up to 10MB) into the **Upload Document** zone, or click to browse.
 2. Click **Index Document to Vector Store**.
-3. The file will be extracted, chunked (1,000 chars with 200 overlap), embedded via `nomic-embed-text`, and stored into pgvector.
+3. The file will be extracted, chunked (1,000 chars with 200 overlap), embedded via `embeddinggemma-2:270m`, and stored into pgvector.
 4. The **Indexed Documents** list updates automatically with the new chunk count.
 
 ### 2. Asking Questions (RAG)
 1. In the **Ask Your Documents** section on the right, type your question or click one of the suggested prompts (e.g. *"What is this document about?"*).
-2. The question is embedded, matched against top vector chunks in PostgreSQL (similarity threshold `>= 0.4`), and answered by `qwen3.5:9b`.
+2. The question is embedded, matched against top vector chunks in PostgreSQL (similarity threshold `>= 0.4`), and answered by `qwen3.5:4b`.
 3. Click on the **Retrieved Context** citations to inspect the exact passages and match percentages used to answer the question.
 
 ### 3. Theme Switching (Dark & Light Mode)

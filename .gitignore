@@ -13,7 +13,8 @@ Thumbs.db
 .env*.local
 .env.production
 .env.backup
-
+venv/
+.venv/
 # Python / FastAPI
 __pycache__/
 *.py[cod]

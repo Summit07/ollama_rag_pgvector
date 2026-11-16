@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from typing import Optional
 
 try:
@@ -58,8 +59,8 @@ class Settings(BaseSettings):
     # Ollama Settings
     OLLAMA_URL: str = "http://localhost:11434"
     OLLAMA_API_KEY: str = ""
-    OLLAMA_EMBED_MODEL: str = "nomic-embed-text"
-    OLLAMA_TEXT_MODEL: str = "qwen3.5:9b"
+    OLLAMA_EMBED_MODEL: str = "embeddinggemma-2:270m"
+    OLLAMA_TEXT_MODEL: str = "qwen3.5:4b"
     EMBEDDING_DIMENSIONS: int = 768
     OLLAMA_TIMEOUT_SECONDS: float = 120.0
 
@@ -71,8 +72,14 @@ class Settings(BaseSettings):
     MAX_UPLOAD_SIZE_MB: int = 10
 
     if HAS_PYDANTIC_SETTINGS:
+        _backend_dir = Path(__file__).resolve().parent.parent.parent
         model_config = SettingsConfigDict(
-            env_file=(".env", "../.env"),
+            env_file=(
+                str(_backend_dir / ".env"),
+                ".env",
+                "../.env",
+                "backend/.env",
+            ),
             env_file_encoding="utf-8",
             extra="ignore",
         )

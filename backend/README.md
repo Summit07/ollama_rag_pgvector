@@ -29,10 +29,10 @@ This backend provides semantic document search and question answering using loca
 
 1. **Upload & Extract:** Upload PDF documents via API, extract text automatically.
 2. **Chunking:** Text is split using a sliding window (1,000 characters with 200-character overlap).
-3. **Embeddings:** Vector embeddings (768 dimensions) are generated locally via Ollama's `nomic-embed-text`.
+3. **Embeddings:** Vector embeddings (768 dimensions) are generated locally via Ollama's `embeddinggemma-2:270m`.
 4. **Vector Storage:** Chunks and vector embeddings are stored in PostgreSQL using the `pgvector` extension.
 5. **Semantic Retrieval:** User questions are converted to embeddings and matched against document chunks via cosine similarity (`>= 0.4`).
-6. **AI Response:** Ollama's `qwen3.5:9b` LLM synthesizes an accurate answer grounded strictly in the retrieved context.
+6. **AI Response:** Ollama's `qwen3.5:4b` LLM synthesizes an accurate answer grounded strictly in the retrieved context.
 
 ---
 
@@ -144,8 +144,8 @@ FastAPI provides an automatic, interactive **Swagger UI** for testing all endpoi
 - **Ollama** installed and running locally
 - Required Ollama models:
   ```bash
-  ollama pull nomic-embed-text
-  ollama pull qwen3.5:9b
+  ollama pull embeddinggemma-2:270m
+  ollama pull qwen3.5:4b
   ```
 
 ---
@@ -196,8 +196,8 @@ Key environment parameters:
 | `DB_USERNAME` | `root` | Database username |
 | `DB_PASSWORD` | `secret` | Database password |
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama service base URL |
-| `OLLAMA_EMBED_MODEL`| `nomic-embed-text` | 768-dim embedding model |
-| `OLLAMA_TEXT_MODEL` | `qwen3.5:9b` | LLM model for answering |
+| `OLLAMA_EMBED_MODEL`| `embeddinggemma-2:270m` | 768-dim embedding model |
+| `OLLAMA_TEXT_MODEL` | `qwen3.5:4b` | LLM model for answering |
 | `CHUNK_SIZE` | `1000` | Character chunk size |
 | `CHUNK_OVERLAP` | `200` | Character overlap between chunks |
 | `SIMILARITY_THRESHOLD`| `0.4` | Cosine similarity threshold |
@@ -218,8 +218,8 @@ docker compose up -d
 Ensure Ollama is running (`http://localhost:11434`), then pull the models:
 
 ```bash
-ollama pull nomic-embed-text
-ollama pull qwen3.5:9b
+ollama pull embeddinggemma-2:270m
+ollama pull qwen3.5:4b
 ```
 
 ### 6. Run the FastAPI Application
@@ -319,8 +319,8 @@ The application will start at:
     "database": "connected",
     "pgvector": "enabled (v0.8.0)",
     "ollama": "connected",
-    "embedding_model": "nomic-embed-text",
-    "text_model": "qwen3.5:9b"
+    "embedding_model": "embeddinggemma-2:270m",
+    "text_model": "qwen3.5:4b"
   }
   ```
 

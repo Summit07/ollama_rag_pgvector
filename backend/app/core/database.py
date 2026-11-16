@@ -47,6 +47,7 @@ def init_db() -> None:
         return
 
     try:
+        from app.models.document import Document  # Ensure Document model is registered with Base.metadata
         with engine.connect() as conn:
             conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector;"))
             conn.commit()

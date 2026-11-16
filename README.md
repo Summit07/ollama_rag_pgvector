@@ -53,8 +53,8 @@ flowchart TD
 
     subgraph AI["Local AI (Port 11434)"]
         Ollama["Ollama Instance"]
-        EmbedModel["nomic-embed-text\n(768-dim embeddings)"]
-        LLMModel["qwen3.5:9b\n(Context-grounded answering)"]
+        EmbedModel["embeddinggemma-2:270m\n(768-dim embeddings)"]
+        LLMModel["qwen3.5:4b\n(Context-grounded answering)"]
     end
 
     UI --> Rewrites
@@ -173,7 +173,7 @@ sequenceDiagram
     participant API as FastAPI /api/upload
     participant Ext as FileTextExtractor
     participant Chunk as TextChunker
-    participant Ollama as Ollama nomic-embed-text
+    participant Ollama as Ollama embeddinggemma-2:270m
     participant DB as PostgreSQL pgvector
 
     User->>FE: Select / Drag & Drop PDF (<= 10MB)
@@ -187,7 +187,7 @@ sequenceDiagram
     end
     API->>Chunk: chunk(text, size=1000, overlap=200)
     Chunk-->>API: Array of string chunks
-    API->>Ollama: POST /api/embed (model: nomic-embed-text, input: [chunks])
+    API->>Ollama: POST /api/embed (model: embeddinggemma-2:270m, input: [chunks])
     Ollama-->>API: Array of 768-dimensional float vectors
     API->>DB: INSERT into documents (source_file, chunk_index, content, embedding)
     DB-->>API: Commit successful
@@ -204,7 +204,7 @@ sequenceDiagram
    - **Step:** `800` characters (`chunk_size - overlap`).
    - Overlap guarantees that sentences spanning boundary edges remain contextually intact.
 4. **Batch Embedding Generation (`OllamaService`):**
-   - Chunks are dispatched in batch to Ollama's `POST /api/embed` endpoint using `nomic-embed-text`.
+   - Chunks are dispatched in batch to Ollama's `POST /api/embed` endpoint using `embeddinggemma-2:270m`.
    - Each chunk produces a 768-dimensional vector.
 5. **Database Persistence:**
    - Chunks and their embeddings are committed in batch into the PostgreSQL `documents` table via SQLAlchemy.
@@ -228,7 +228,7 @@ sequenceDiagram
     User->>FE: Types question (e.g., "What are the main findings?")
     FE->>API: POST /api/ask {"question": "..."}
     API->>RAG: answer_question(question, db)
-    RAG->>Ollama: generate_embedding(question) [nomic-embed-text]
+    RAG->>Ollama: generate_embedding(question) [embeddinggemma-2:270m]
     Ollama-->>RAG: 768-dim query vector
     RAG->>DB: Query top 5 chunks where cosine_distance <= 0.6 (similarity >= 0.4)
     DB-->>RAG: Matched chunks (content, similarity, metadata)
@@ -236,7 +236,7 @@ sequenceDiagram
         RAG-->>API: "I don't know based on the uploaded documents.", []
     else Chunks retrieved
         RAG->>RAG: Construct prompt with retrieved passages & system instructions
-        RAG->>Ollama: POST /api/chat [qwen3.5:9b] (system instructions + context prompt)
+        RAG->>Ollama: POST /api/chat [qwen3.5:4b] (system instructions + context prompt)
         Ollama-->>RAG: Synthesized answer
         RAG-->>API: answer text, retrieved_chunks metadata
     end
@@ -250,7 +250,7 @@ sequenceDiagram
 - **Filtering Threshold:** Chunks with cosine similarity `< 0.4` (`distance > 0.6`) are excluded to avoid hallucinations.
 - **System Instructions:**
   > *"Answer questions using only information found via the document search tool. If the search doesn't return anything relevant, say you don't know."*
-- **Context Injection:** Formatted as labeled passages (`--- Passage 1 (Source: doc.pdf, Chunk: 0) ---`) before being passed to `qwen3.5:9b`.
+- **Context Injection:** Formatted as labeled passages (`--- Passage 1 (Source: doc.pdf, Chunk: 0) ---`) before being passed to `qwen3.5:4b`.
 
 ---
 
@@ -292,7 +292,7 @@ flowchart LR
 - **Health Verification (`GET /api/health`):**
   - Executes `SELECT 1;` on PostgreSQL to test connection liveliness.
   - Checks `pg_extension` for the `vector` extension version.
-  - Queries Ollama's `/api/tags` to ensure both `nomic-embed-text` and `qwen3.5:9b` are available.
+  - Queries Ollama's `/api/tags` to ensure both `embeddinggemma-2:270m` and `qwen3.5:4b` are available.
 
 ---
 
@@ -325,8 +325,8 @@ FastAPI automatically generates interactive API documentation with live "Try it 
 | `DB_USERNAME`| `root` | Database user |
 | `DB_PASSWORD`| `secret` | Database password |
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama service base URL |
-| `OLLAMA_EMBED_MODEL` | `nomic-embed-text` | 768-dimensional embedding model |
-| `OLLAMA_TEXT_MODEL` | `qwen3.5:9b` | Text generation LLM |
+| `OLLAMA_EMBED_MODEL` | `embeddinggemma-2:270m` | 768-dimensional embedding model |
+| `OLLAMA_TEXT_MODEL` | `qwen3.5:4b` | Text generation LLM |
 | `CHUNK_SIZE` | `1000` | Text chunk character length |
 | `CHUNK_OVERLAP` | `200` | Character overlap between consecutive chunks |
 | `SIMILARITY_THRESHOLD` | `0.4` | Minimum cosine similarity score for retrieval |
@@ -371,8 +371,8 @@ docker compose up -d db
 Ensure Ollama is running (`http://localhost:11434`), then pull the required models:
 
 ```bash
-ollama pull nomic-embed-text
-ollama pull qwen3.5:9b
+ollama pull embeddinggemma-2:270m
+ollama pull qwen3.5:4b
 ```
 
 #### Step 3: Run the FastAPI Backend
@@ -492,8 +492,8 @@ npm run dev
     "database": "connected",
     "pgvector": "enabled (v0.8.0)",
     "ollama": "connected",
-    "embedding_model": "nomic-embed-text",
-    "text_model": "qwen3.5:9b"
+    "embedding_model": "embeddinggemma-2:270m",
+    "text_model": "qwen3.5:4b"
   }
   ```
 
