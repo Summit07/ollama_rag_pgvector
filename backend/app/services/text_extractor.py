@@ -12,8 +12,7 @@ logger = logging.getLogger(__name__)
 
 class FileTextExtractor:
     """
-    Service for extracting text from uploaded files.
-    Direct equivalent of Laravel's App\\Services\\FileTextExtractor.
+    Service for extracting text from uploaded files (PDF, TXT, MD).
     """
 
     @classmethod

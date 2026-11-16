@@ -31,7 +31,7 @@ app = FastAPI(
     description="""
 # 🚀 Local RAG Application Backend (FastAPI + PostgreSQL pgvector + Ollama)
 
-This is the Python **FastAPI** backend conversion of the Laravel RAG application.
+This is the Python **FastAPI** backend for the RAG application.
 
 ### Key Capabilities:
 - **PDF Upload & Text Extraction:** Extracts text from uploaded PDF documents.

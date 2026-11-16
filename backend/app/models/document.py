@@ -9,7 +9,6 @@ try:
         """
         SQLAlchemy model representing the 'documents' table.
         Stores extracted text chunks and their 768-dimensional pgvector embeddings.
-        Fully compatible with the Laravel RAG application migration schema.
         """
         __tablename__ = "documents"
 

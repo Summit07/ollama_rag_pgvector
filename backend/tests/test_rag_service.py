@@ -4,7 +4,7 @@ from app.services.rag_service import AGENT_INSTRUCTIONS, RAGService
 
 
 class TestRAGService(unittest.IsolatedAsyncioTestCase):
-    async def test_instructions_match_laravel_agent(self):
+    async def test_agent_instructions(self):
         expected = (
             "Answer questions using only information found via the document search tool. "
             "If the search doesn't return anything relevant, say you don't know."

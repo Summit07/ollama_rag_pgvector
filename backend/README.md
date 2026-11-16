@@ -1,6 +1,6 @@
 # FastAPI RAG Backend Application
 
-A robust, production-ready Python **FastAPI** backend conversion of the Laravel RAG (Retrieval-Augmented Generation) application, powered by **PostgreSQL (pgvector)** and **Ollama**.
+A robust, production-ready Python **FastAPI** backend application, powered by **PostgreSQL (pgvector)** and **Ollama**.
 
 ---
 
@@ -8,7 +8,6 @@ A robust, production-ready Python **FastAPI** backend conversion of the Laravel 
 
 - [Overview](#overview)
 - [Architecture & Folder Structure](#architecture--folder-structure)
-- [Laravel to FastAPI Component Mapping](#laravel-to-fastapi-component-mapping)
 - [Interactive Swagger UI (`/docs`)](#interactive-swagger-ui-docs)
 - [Requirements](#requirements)
 - [Quick Start Guide](#quick-start-guide)
@@ -86,20 +85,6 @@ backend/
 └── README.md                       # Documentation
 ```
 
----
-
-## Laravel to FastAPI Component Mapping
-
-| Laravel Component | FastAPI Backend Equivalent | Purpose |
-| :--- | :--- | :--- |
-| `routes/api.php` | `app/api/router.py`, `app/api/endpoints/` | Defines API routes and handlers |
-| `DocumentUploadController.php` | `app/api/endpoints/upload.py` | Handles PDF upload, chunking, and vector indexing |
-| `DocumentAskController.php` | `app/api/endpoints/ask.py` | Handles question query and RAG response |
-| `DocumentAskAgent.php` | `app/services/rag_service.py` | Agent system instructions and similarity search |
-| `TextChunker.php` | `app/services/text_chunker.py` | 1000 char / 200 overlap text sliding window |
-| `FileTextExtractor.php` | `app/services/text_extractor.py` | Extracts text from PDF files using `pypdf` |
-| `Document.php` & Migration | `app/models/document.py` | `documents` table with `embedding vector(768)` |
-| `config/ai.php`, `database.php`| `app/core/config.py` | Centralized settings with type validation |
 
 ---
 

@@ -1,7 +1,6 @@
 class TextChunker:
     """
-    Splits text into smaller, overlapping chunks.
-    Direct equivalent of Laravel's App\\Services\\TextChunker.
+    Splits text into smaller, overlapping chunks using a sliding window.
     """
 
     @staticmethod

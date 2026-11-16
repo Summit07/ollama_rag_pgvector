@@ -59,7 +59,7 @@ async def upload_document(
     filename = file.filename or "uploaded_document.pdf"
     lower_name = filename.lower()
 
-    # Validate file type (matching Laravel's mimes:pdf rule)
+    # Validate file type (must be PDF)
     if not (lower_name.endswith(".pdf") or file.content_type == "application/pdf"):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

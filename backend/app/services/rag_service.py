@@ -21,7 +21,6 @@ AGENT_INSTRUCTIONS = (
 class RAGService:
     """
     RAG service that performs semantic vector search and answers questions.
-    Direct equivalent of Laravel's DocumentAskAgent and SimilaritySearch tool.
     """
 
     def __init__(self, ollama=None):
